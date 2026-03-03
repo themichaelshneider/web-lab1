@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расписание специалистов | Альфа Центр Здоровья</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="brand" href="index.html">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="brand-text">Альфа Центр Здоровья</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="services.html">Услуги</a>
+        <a href="specialists.html">Специалисты</a>
+        <a class="active" href="schedule.html">Расписание</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container breadcrumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <span class="crumb-separator" aria-hidden="true">/</span>
+      <span aria-current="page">Расписание</span>
+    </nav>
+  </div>
+
+  <main class="container page-main">
+    <h1>Расписание врачей клиники</h1>
+    <p class="lead">Общий график приема специалистов.</p>
+
+    <div class="table-wrap">
+      <table class="schedule-table" aria-label="Таблица расписания">
+        <thead>
+          <tr>
+            <th>Специалист</th>
+            <th>День недели</th>
+            <th>Время приема</th>
+            <th>Кабинет</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="3">Новиков Павел Игоревич (главный врач, врач-невролог)</td>
+            <td>Понедельник</td>
+            <td>09:00 - 15:00</td>
+            <td>Каб. 101</td>
+          </tr>
+          <tr>
+            <td>Среда</td>
+            <td>12:00 - 19:00</td>
+            <td>Каб. 101</td>
+          </tr>
+          <tr>
+            <td>Пятница</td>
+            <td>10:00 - 17:00</td>
+            <td>Каб. 101</td>
+          </tr>
+
+          <tr>
+            <td rowspan="3">Суханова Елена Викторовна (врач-терапевт)</td>
+            <td>Вторник</td>
+            <td>08:30 - 14:30</td>
+            <td>Каб. 102</td>
+          </tr>
+          <tr>
+            <td>Четверг</td>
+            <td>11:00 - 18:00</td>
+            <td>Каб. 102</td>
+          </tr>
+          <tr>
+            <td>Суббота</td>
+            <td>09:00 - 13:00</td>
+            <td>Каб. 102</td>
+          </tr>
+
+          <tr>
+            <td rowspan="3">Громов Максим Андреевич (врач-кардиолог)</td>
+            <td>Понедельник</td>
+            <td>10:00 - 17:00</td>
+            <td>Каб. 214</td>
+          </tr>
+          <tr>
+            <td>Среда</td>
+            <td>10:30 - 18:30</td>
+            <td>Каб. 214</td>
+          </tr>
+          <tr>
+            <td>Пятница</td>
+            <td>09:00 - 14:00</td>
+            <td>Каб. 214</td>
+          </tr>
+
+          <tr>
+            <td rowspan="3" class="doctor-cell-last">Белова Арина Сергеевна (врач-эндокринолог)</td>
+            <td>Вторник</td>
+            <td>11:00 - 18:00</td>
+            <td>Каб. 306</td>
+          </tr>
+          <tr>
+            <td>Четверг</td>
+            <td>09:00 - 16:00</td>
+            <td>Каб. 306</td>
+          </tr>
+          <tr>
+            <td>Суббота</td>
+            <td>10:00 - 14:00</td>
+            <td>Каб. 306</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h3>Контакты</h3>
+        <p>г. Пермь, Альфа Центр Здоровья</p>
+        <p>+7 (495) 123-45-67</p>
+        <p>info@alfazdorovie.ru</p>
+      </section>
+      <section>
+        <h3>Клиника на карте</h3>
+        <div class="map" aria-label="Карта расположения клиники">
+          <iframe
+            class="map-frame"
+            loading="eager"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Клиника на карте">
+          </iframe>
+        </div>
+      </section>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

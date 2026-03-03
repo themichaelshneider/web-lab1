@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Наши услуги | Альфа Центр Здоровья</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="brand" href="index.html">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="brand-text">Альфа Центр Здоровья</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="active" href="services.html">Услуги</a>
+        <a href="specialists.html">Специалисты</a>
+        <a href="schedule.html">Расписание</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container breadcrumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <span class="crumb-separator" aria-hidden="true">/</span>
+      <span aria-current="page">Услуги</span>
+    </nav>
+  </div>
+
+  <main class="container page-main">
+    <h1>Наши услуги</h1>
+    <p class="lead">Предоставляем полный комплекс амбулаторной помощи для взрослых и детей.</p>
+
+    <ol class="service-list">
+      <li>Первичный и повторный прием терапевта</li>
+      <li>Консультации узких специалистов (кардиолог, невролог, эндокринолог)</li>
+      <li>Лабораторная диагностика (анализы крови, мочи, биохимия)</li>
+      <li>Инструментальная диагностика (УЗИ, ЭКГ, Холтер)</li>
+      <li>Вакцинация и профилактические осмотры</li>
+      <li>Программы ежегодного медицинского чекапа</li>
+    </ol>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h3>Контакты</h3>
+        <p>г. Пермь, Альфа Центр Здоровья</p>
+        <p>+7 (495) 123-45-67</p>
+        <p>info@alfazdorovie.ru</p>
+      </section>
+      <section>
+        <h3>Клиника на карте</h3>
+        <div class="map" aria-label="Карта расположения клиники">
+          <iframe
+            class="map-frame"
+            loading="eager"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Клиника на карте">
+          </iframe>
+        </div>
+      </section>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

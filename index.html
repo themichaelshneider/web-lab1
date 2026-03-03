@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Альфа Центр Здоровья</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="brand" href="index.html">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="brand-text">Альфа Центр Здоровья</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="services.html">Услуги</a>
+        <a href="specialists.html">Специалисты</a>
+        <a href="schedule.html">Расписание</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" aria-label="Главный баннер клиники">
+      <div class="hero-media">
+        <img src="assets/doctors/clinic.png" alt="Интерьер клиники" class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="hero-kicker">Современная многопрофильная клиника</p>
+          <h1>Ваше здоровье в надежных руках</h1>
+          <p>Точная диагностика, опытные специалисты и комплексная медицинская помощь для всей семьи.</p>
+          <a class="hero-cta" href="appointment-development.html">Записаться на прием</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-block container" aria-label="Блок новостей">
+      <div class="section-head">
+        <h2>Новости</h2>
+        <a class="section-more" href="news-development.html">Смотреть больше</a>
+      </div>
+      <div class="news-feed">
+        <article class="news-item">
+          <time class="news-date" datetime="2026-02-10">10 февраля 2026</time>
+          <h3>Открыт новый кабинет функциональной диагностики</h3>
+          <p>Клиника расширила диагностическое отделение и добавила современное оборудование для ЭКГ и холтер-мониторинга.</p>
+          <a class="news-more" href="news-development.html">Подробнее</a>
+        </article>
+        <article class="news-item">
+          <time class="news-date" datetime="2026-02-08">8 февраля 2026</time>
+          <h3>Запущена ускоренная лаборатория</h3>
+          <p>Срок выдачи базовых анализов сокращен до 24 часов благодаря автоматизированной системе обработки.</p>
+          <a class="news-more" href="news-development.html">Подробнее</a>
+        </article>
+        <article class="news-item">
+          <time class="news-date" datetime="2026-02-05">5 февраля 2026</time>
+          <h3>Дополнительные приемы по выходным</h3>
+          <p>Кардиолог и терапевт ведут прием по субботам, чтобы снизить нагрузку на будни и очереди.</p>
+          <a class="news-more" href="news-development.html">Подробнее</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-block container" aria-label="Блок акций">
+      <div class="section-head">
+        <h2>Акции</h2>
+        <a class="section-more" href="promotions-development.html">Смотреть больше</a>
+      </div>
+      <div class="promo-grid">
+        <article class="promo-card">
+          <div class="promo-head">
+            <span class="promo-badge promo-badge-discount">-20%</span>
+          </div>
+          <h3>Скидка 20% на комплексный чекап</h3>
+          <p>До конца месяца действует спецпредложение на программы профилактического обследования.</p>
+        </article>
+        <article class="promo-card">
+          <div class="promo-head">
+            <span class="promo-badge promo-badge-discount">-15%</span>
+          </div>
+          <h3>Семейная программа наблюдения</h3>
+          <p>При записи двух и более членов семьи на консультации действует единая льготная стоимость.</p>
+        </article>
+        <article class="promo-card">
+          <div class="promo-head">
+            <span class="promo-badge promo-badge-free">Бесплатно</span>
+          </div>
+          <h3>Бесплатная первичная консультация терапевта</h3>
+          <p>При сдаче лабораторного комплекса в день приема консультация врача предоставляется бесплатно.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h3>Контакты</h3>
+        <p>г. Пермь, Альфа Центр Здоровья</p>
+        <p>+7 (495) 123-45-67</p>
+        <p>info@alfazdorovie.ru</p>
+      </section>
+      <section>
+        <h3>Клиника на карте</h3>
+        <div class="map" aria-label="Карта расположения клиники">
+          <iframe
+            class="map-frame"
+            loading="eager"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Клиника на карте">
+          </iframe>
+        </div>
+      </section>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

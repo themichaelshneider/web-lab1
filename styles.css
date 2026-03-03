@@ -1,0 +1,713 @@
+/* :root — это корневой элемент (html). Здесь удобно хранить переменные темы. */
+:root {
+  --bg: #f5f8fc;
+  --surface: #ffffff;
+  --surface-dark: #3a0b11;
+  --primary: #e30713;
+  --primary-strong: #b2050f;
+  --text: #1a2a3c;
+  --muted: #52667d;
+  --border: #dbe4ef;
+  --nav-surface: #f3f5f8;
+  --radius: 16px;
+}
+
+/* Единицы:
+   px — фиксированный размер;
+   rem — от размера шрифта html (обычно 1rem = 16px);
+   % — относительно родителя;
+   vw/vh — процент от окна браузера;
+   fr — доля свободного пространства в CSS Grid. */
+
+/* Базовый reset и общие правила. */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  font-family: "Manrope", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1120px, calc(100% - 1.5rem));
+  margin: 0 auto;
+}
+
+/* Шапка: логотип + навигация. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.logo::before,
+.logo::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+
+.logo::before {
+  width: 16px;
+  height: 4px;
+  border-radius: 999px;
+}
+
+.logo::after {
+  width: 4px;
+  height: 16px;
+  border-radius: 999px;
+}
+
+.brand-text {
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  background: var(--nav-surface);
+  border: 1px solid #e3e8ef;
+  border-radius: 999px;
+  padding: 0.25rem;
+}
+
+.site-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.site-nav a.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.site-nav a:not(.active):focus-visible {
+  background: rgba(227, 7, 19, 0.2);
+  color: var(--text);
+}
+
+@media (hover: hover) {
+  .site-nav a:not(.active):hover {
+    background: rgba(227, 7, 19, 0.2);
+    color: var(--text);
+  }
+}
+
+/* Хлебные крошки под шапкой. */
+.breadcrumbs-wrap {
+  padding-top: 0.7rem;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.breadcrumbs a:hover,
+.breadcrumbs a:focus-visible {
+  color: var(--primary);
+  outline: none;
+}
+
+.crumb-separator {
+  color: #93a5bb;
+  user-select: none;
+}
+
+.breadcrumbs [aria-current="page"] {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Hero-блок главной страницы. */
+.hero {
+  margin-top: 1rem;
+  margin-bottom: 1.4rem;
+  min-height: clamp(360px, 58vh, 560px);
+}
+
+.hero-media {
+  position: relative;
+  min-height: inherit;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  background: #d3dae3;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 18, 34, 0.44);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  min-height: inherit;
+  max-width: 660px;
+  padding: clamp(1.1rem, 3.5vw, 2.2rem);
+  display: grid;
+  align-content: end;
+  gap: 0.9rem;
+}
+
+.hero-kicker {
+  margin: 0;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 4.8vw, 3rem);
+  line-height: 1.1;
+}
+
+.hero-content > p {
+  margin: 0;
+  max-width: 600px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.72rem 1.2rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--primary);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.hero-cta:hover,
+.hero-cta:focus-visible {
+  background: var(--primary-strong);
+  outline: none;
+}
+
+/* Секции контента: новости и акции. */
+.content-block {
+  margin-top: 2.4rem;
+}
+
+.page-main h1,
+.content-block h2 {
+  margin: 0;
+  font-size: 2em;
+  line-height: 1.2;
+}
+
+.section-head {
+  margin-bottom: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.section-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.section-more::after {
+  content: "→";
+}
+
+.section-more:hover,
+.section-more:focus-visible {
+  color: var(--primary-strong);
+  outline: none;
+}
+
+.news-feed {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.news-item,
+.promo-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  display: grid;
+  gap: 0.65rem;
+  height: 100%;
+}
+
+.news-item {
+  /* 1fr = одна доля свободного места в grid (эта строка растягивается сильнее остальных). */
+  grid-template-rows: auto auto 1fr auto;
+}
+
+.news-date {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.news-item h3,
+.promo-card h3 {
+  margin: 0;
+  font-size: 1.03rem;
+  line-height: 1.3;
+}
+
+.news-item p,
+.promo-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 0.95rem;
+}
+
+.news-more,
+.schedule-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 148px;
+  min-height: 44px;
+  padding: 0.42rem 0.6rem;
+  border-radius: 10px;
+  text-decoration: none;
+  background: rgba(227, 7, 19, 0.12);
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.news-more {
+  margin-top: auto;
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.promo-head {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.promo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.24rem 0.64rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.promo-badge-discount,
+.promo-badge-free {
+  background: rgba(227, 7, 19, 0.14);
+  color: var(--primary);
+}
+
+/* Внутренние страницы (услуги / специалисты / расписание / заглушка). */
+.page-main {
+  padding: 2rem 0 2.6rem;
+}
+
+.dev-main {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  min-height: calc(100vh - 420px);
+}
+
+.dev-state {
+  width: min(900px, 100%);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.dev-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 6.3vw, 4rem);
+  line-height: 1.05;
+}
+
+.dev-text {
+  margin: 1rem auto 1.15rem;
+  max-width: 640px;
+  color: var(--muted);
+  font-size: clamp(1rem, 2.4vw, 1.22rem);
+  line-height: 1.45;
+}
+
+.dev-state .hero-cta {
+  margin: 0 auto;
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 760px;
+}
+
+.service-list {
+  counter-reset: service-item;
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding-left: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.service-list li {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.85rem 0.95rem 0.85rem 3.2rem;
+  line-height: 1.45;
+  counter-increment: service-item;
+}
+
+.service-list li::before {
+  content: counter(service-item);
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+}
+
+/* Карточки специалистов. */
+.specialists-grid {
+  margin-top: 1.1rem;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.doctor-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.doctor-card img {
+  height: 300px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.doctor-info {
+  padding: 0.9rem;
+}
+
+.doctor-info h2 {
+  margin: 0;
+  font-size: 1.03rem;
+}
+
+.doctor-info p {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+}
+
+.schedule-btn {
+  margin-top: 0.75rem;
+}
+
+.news-more:hover,
+.news-more:focus-visible,
+.schedule-btn:hover,
+.schedule-btn:focus-visible {
+  background: var(--primary);
+  color: #fff;
+  outline: none;
+}
+
+/* Таблица расписания. */
+.table-wrap {
+  margin-top: 1rem;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 0.75rem 0.7rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.94rem;
+}
+
+.schedule-table td[rowspan] {
+  vertical-align: middle;
+  font-weight: 600;
+}
+
+/* У последней объединенной ячейки убираем нижнюю линию,
+   чтобы низ таблицы имел одинаковую толщину по всей ширине. */
+.schedule-table td.doctor-cell-last {
+  border-bottom: 0;
+}
+
+.schedule-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.schedule-table thead {
+  background: #fdebed;
+}
+
+/* Футер и карта. */
+.site-footer {
+  background: var(--surface-dark);
+  color: #fff;
+  padding: 1.9rem 0;
+  margin-top: 2.2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1rem;
+}
+
+.site-footer h3 {
+  margin-top: 0;
+}
+
+.map {
+  height: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.map-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Адаптив: планшет. */
+@media (max-width: 900px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+    overflow: visible;
+  }
+
+  .site-nav a {
+    text-align: center;
+    padding: 0.58rem 0.35rem;
+    flex: initial;
+  }
+
+  .news-feed,
+  .promo-grid,
+  .specialists-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .news-item {
+    min-height: 210px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Адаптив: мобильные. */
+@media (max-width: 520px) {
+  .container {
+    width: calc(100% - 1rem);
+  }
+
+  .hero {
+    min-height: 340px;
+  }
+
+  .hero-media {
+    border-radius: 20px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    padding: 1rem;
+  }
+
+  .hero h1 {
+    /* clamp(min, preferred, max): 1.45rem ~ минимум, 8vw ~ от ширины экрана, 2rem ~ максимум. */
+    font-size: clamp(1.45rem, 8vw, 2rem);
+  }
+
+  .hero-content > p {
+    font-size: 0.94rem;
+  }
+
+  .dev-main {
+    min-height: calc(100vh - 360px);
+  }
+
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .brand-text {
+    font-size: 0.92rem;
+  }
+
+  .breadcrumbs {
+    font-size: 0.82rem;
+  }
+
+  .site-nav a {
+    font-size: 0.88rem;
+  }
+
+  .doctor-card img {
+    height: 250px;
+  }
+
+  .map {
+    height: 210px;
+  }
+
+  .news-feed,
+  .promo-grid,
+  .specialists-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-item {
+    min-height: auto;
+  }
+}
